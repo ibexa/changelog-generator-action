@@ -1,6 +1,5 @@
 import os
 import re
-import sys
 
 from github import Github, UnknownObjectException, Auth
 from jira import JIRA, JIRAError
@@ -52,9 +51,9 @@ def add_jira_links(message, jira):
                 category = "Bugs"
             else:
                 category = "Improvements"
-        except JIRAError as e:
-            # We silently ignore errors, as there were cases when JIRA IDs had typoes
-            # print(e.status_code, e.text)
+        except JIRAError:
+            # We silently ignore errors,
+            # as there were cases when JIRA IDs had typoes
             category = "Improvements"
 
         jira_id = jira_ids[0]
@@ -112,7 +111,6 @@ def main():
         repo_name = "ezsystems/ApacheTikaBundle"
     elif repo_name == "ezsystems/comment-bundle":
         repo_name = "ezsystems/CommentsBundle"
-    #print(f"Processing {repo_name}")
     repo = github.get_repo(repo_name)
 
     try:
@@ -154,7 +152,7 @@ def main():
         if not (improvements or bugs or miscellaneous):
             messages += "\n\nNo significant changes."
 
-    except UnknownObjectException as e:
+    except UnknownObjectException:
         messages = ""
 
     if bare_output:
