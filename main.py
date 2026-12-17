@@ -41,7 +41,7 @@ def is_bug(issue):
 def add_jira_links(message, jira):
     regex = r"^((?!([A-Z0-9a-z]{1,10})-?$)[A-Z]{1}[A-Z0-9]+-\d+)"
     subst = f"[\\1]({ISSUE_PUBLIC_LINK_PREFIX}\\1)"
-    result = re.sub(regex, subst, message, 0, re.MULTILINE)
+    result = re.sub(regex, subst, message, flags=re.MULTILINE)
     jira_ids = re.findall(regex, message)
     if jira_ids:
         try:
@@ -68,7 +68,7 @@ def add_jira_links(message, jira):
 def add_pr_links(message, repo_name):
     regex = r"\(#(\d+)\)"
     subst = f"([#\\1](https://github.com/{repo_name}/pull/\\1))"
-    message = re.sub(regex, subst, message, 0, re.MULTILINE)
+    message = re.sub(regex, subst, message, flags=re.MULTILINE)
     return message
 
 
